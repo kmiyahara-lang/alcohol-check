@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アルコールチェック</title>
+
+<style>
+body {
+  font-family: sans-serif;
+  padding: 20px;
+}
+select, input, button {
+  width: 100%;
+  margin: 10px 0;
+  padding: 15px;
+  font-size: 16px;
+}
+button {
+  background: green;
+  color: white;
+  border: none;
+}
+</style>
+</head>
+
+<body>
+
+<h2>アルコールチェック</h2>
+
+<select id="name">
+  <option value="">選択してください</option>
+  <option>井上</option>
+  <option>矢島</option>
+  <option>宮原</option>
+  <option>廣田</option>
+</select>
+
+<select id="status">
+  <option value="出発">出発</option>
+  <option value="帰着">帰着</option>
+</select>
+
+<input type="number" id="alcohol" placeholder="アルコール数値">
+
+<select id="checker">
+  <option value="">選択してください</option>
+  <option>廣田</option>
+  <option>井上</option>
+  <option>宮原</option>
+</select>
+
+<button onclick="send()">送信</button>
+
+<script>
+
+const url = "https://script.google.com/macros/s/AKfycby4ISfCKVVGC_ZN6EDYbWO3dCXoqM2LOiIxFZAGtZOXm-QGrtepvDdkYfjP1mRiSt_J/exec";
+
+function send() {
+
+  const name = document.getElementById("name").value;
+  const status = document.getElementById("status").value;
+  const alcohol = document.getElementById("alcohol").value;
+  const checker = document.getElementById("checker").value;
+
+  if (!name || !alcohol || !checker) {
+    alert("未入力があります");
+    return;
+  }
+
+  const params = new URLSearchParams();
+  params.append("name", name);
+  params.append("status", status);
+  params.append("alcohol", alcohol);
+  params.append("checker", checker);
+
+  fetch(url, {
+    method: "POST",
+    body: params
+  })
+  .then(res => res.text())
+  .then(t => alert("送信完了"))
+  .catch(err => alert("エラー：" + err));
+
+}
+
+</script>
+
+</body>
+</html>
